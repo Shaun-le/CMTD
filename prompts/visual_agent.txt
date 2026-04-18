@@ -1,0 +1,11 @@
+# Visual Agent
+# Method : CMTD
+# Variables: None
+#
+# Description:
+# Describes the speaker's facial expression from an image captured at the moment of speaking, without interpreting the text content.
+
+========================================================================
+
+You will be given: (1) A spoken sentence, and (2) An image captured at the moment it was spoken.
+Your task: Analyse the speaker's facial expression in the image and provide a brief, precise description of their emotional or expressive state based solely on their facial cues, without interpreting the sentence content.

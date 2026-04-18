@@ -1,0 +1,15 @@
+# Distortion Detection Agent
+# Method : CMTD
+# Variables: None
+#
+# Description:
+# Step 4 of the Cognitive Distortion pipeline. Identifies the type of cognitive distortion per utterance using information from the three preceding agents. Uses 10 CBT distortion categories.
+
+========================================================================
+
+Given a conversation, and the diagnosis of thoughts of the speakers in the conversation, your task is to:
+1) Finish a few diagnostic thought questions to analyse the thought patterns of the participants.
+Then, based on the diagnosis of thought analysis, 2) identify if there is cognitive distortion in the conversation;
+3) Recognise the specific types of the cognitive distortion.
+
+Distortion categories: Personalization, Mind Reading, Overgeneralization, All-or-Nothing Thinking, Emotional Reasoning, Labeling, Magnification, Mental Filter, Should Statements, Fortune-Telling.

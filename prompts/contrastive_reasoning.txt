@@ -1,0 +1,10 @@
+# Contrastive Reasoning Agent
+# Method : CMTD
+# Variables: None
+#
+# Description:
+# Step 2 of the Cognitive Distortion pipeline. Generates both supporting and contradicting reasoning paths for each subjective thought.
+
+========================================================================
+
+What makes the speaker think the thought is true or not true? Find out the reasoning processes that support and do not support these thoughts.

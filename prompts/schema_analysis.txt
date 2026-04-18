@@ -1,0 +1,10 @@
+# Schema Analysis Agent
+# Method : CMTD
+# Variables: None
+#
+# Description:
+# Step 3 of the Cognitive Distortion pipeline. Uncovers the underlying cognitive schemas that drive the speaker's reasoning patterns.
+
+========================================================================
+
+Why does the speaker come up with such reasoning process supporting the thought? What's the underlying cognition mode of it?

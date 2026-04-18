@@ -1,0 +1,10 @@
+# Subjectivity Assessment Agent
+# Method : CMTD
+# Variables: None
+#
+# Description:
+# Step 1 of the Cognitive Distortion pipeline. Separates objective facts from subjective thoughts in each speaker's utterances.
+
+========================================================================
+
+What is the situation? Find out the facts that are objective; What is the speaker thinking or imagining? Find out the thoughts or opinions that are subjective.

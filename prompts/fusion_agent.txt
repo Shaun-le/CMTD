@@ -1,0 +1,22 @@
+# Fusion Agent
+# Method : CMTD
+# Variables: conversation, facial_expression, diagnosis_of_thought, distortion, traits, audio
+#
+# Description:
+# The final CMTD agent. Synthesizes outputs from the trait, distortion, visual, and speech agents together with the raw conversation text to predict the primary emotion of each utterance.
+
+========================================================================
+
+Below is a conversation between multiple participants, along with corresponding analysis: {conversation}
+
+Facial expression of each speaker: {facial_expression}
+
+The diagnosis of thought: {diagnosis_of_thought}
+
+The cognitive distortion of each speaker: {distortion}
+
+The personality traits: {traits}
+
+The analysis of speech for each speaker is as follows: {audio}
+
+Based on the above analysis, your task is to identify the primary emotion of each utterance.

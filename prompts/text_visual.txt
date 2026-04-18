@@ -1,0 +1,12 @@
+# Text + Visual Baseline
+# Method : text_visual
+# Variables: conversation, facial_expression
+#
+# Description:
+# Single-agent baseline that combines facial expression descriptions with textual conversation content for emotion prediction.
+
+========================================================================
+
+Based on the provided conversation and the facial expression of each speaker when they speak, your task is identify the primary emotion expressed for each utterance in the conversation.
+The conversation is as follows: {conversation}
+Facial expression of each speaker in conversation: {facial_expression}

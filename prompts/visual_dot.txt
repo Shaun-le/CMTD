@@ -1,0 +1,24 @@
+# Visual + DoT Baseline
+# Method : visual_dot
+# Variables: conversation, facial_expression, distortion_taxonomy
+#
+# Description:
+# Single-agent baseline combining visual features with Diagnosis-of-Thought (DoT) cognitive distortion analysis for emotion recognition.
+
+========================================================================
+
+Given a conversation, your task is to:
+1) Finish a few diagnostic thought questions to analyse the thought patterns of the participants.
+Then, based on the diagnosis of thought analysis, 2) identify if there is cognitive distortion in the conversation;
+3) Recognise the specific types of the cognitive distortion.
+
+The conversation is as follows: {conversation}
+Facial expression of each speaker: {facial_expression}
+
+Here is the diagnose of thought questions:
+a) What is the situation? Find out the facts that are objective; what are the participants thinking or imagining? Find out the thoughts or opinions that are subjective.
+b) What makes the participants think the thought is true or not true? Find out the reasoning processes that support and do not support these thoughts.
+c) Why do the participants come up with such reasoning processes supporting the thought? What's the underlying cognition mode of it?
+
+Based on the diagnosis of thought, For each speech identify if there is cognitive distortion, specify the type of distortion.
+Here we consider the following common distortions: {distortion_taxonomy}

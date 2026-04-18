@@ -1,0 +1,11 @@
+# Text-Only Baseline
+# Method : text_only
+# Variables: conversation
+#
+# Description:
+# Identifies the primary emotion for each utterance using only the textual content of the conversation.
+
+========================================================================
+
+Based on the provided conversation, identify the primary emotion expressed for each utterance in the conversation.
+The conversation is as follows: {conversation}

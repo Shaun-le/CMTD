@@ -1,0 +1,95 @@
+{
+  "text_only": {
+    "name": "Text-Only Baseline",
+    "description": "Identifies the primary emotion for each utterance using only the textual content of the conversation.",
+    "template": "Based on the provided conversation, identify the primary emotion expressed for each utterance in the conversation.\nThe conversation is as follows: {conversation}",
+    "variables": [
+      "conversation"
+    ],
+    "method": "text_only"
+  },
+  "text_visual": {
+    "name": "Text + Visual Baseline",
+    "description": "Single-agent baseline that combines facial expression descriptions with textual conversation content for emotion prediction.",
+    "template": "Based on the provided conversation and the facial expression of each speaker when they speak, your task is identify the primary emotion expressed for each utterance in the conversation.\nThe conversation is as follows: {conversation}\nFacial expression of each speaker in conversation: {facial_expression}",
+    "variables": [
+      "conversation",
+      "facial_expression"
+    ],
+    "method": "text_visual"
+  },
+  "visual_dot": {
+    "name": "Visual + DoT Baseline",
+    "description": "Single-agent baseline combining visual features with Diagnosis-of-Thought (DoT) cognitive distortion analysis for emotion recognition.",
+    "template": "Given a conversation, your task is to:\n1) Finish a few diagnostic thought questions to analyse the thought patterns of the participants.\nThen, based on the diagnosis of thought analysis, 2) identify if there is cognitive distortion in the conversation;\n3) Recognise the specific types of the cognitive distortion.\n\nThe conversation is as follows: {conversation}\nFacial expression of each speaker: {facial_expression}\n\nHere is the diagnose of thought questions:\na) What is the situation? Find out the facts that are objective; what are the participants thinking or imagining? Find out the thoughts or opinions that are subjective.\nb) What makes the participants think the thought is true or not true? Find out the reasoning processes that support and do not support these thoughts.\nc) Why do the participants come up with such reasoning processes supporting the thought? What's the underlying cognition mode of it?\n\nBased on the diagnosis of thought, For each speech identify if there is cognitive distortion, specify the type of distortion.\nHere we consider the following common distortions: {distortion_taxonomy}",
+    "variables": [
+      "conversation",
+      "facial_expression",
+      "distortion_taxonomy"
+    ],
+    "method": "visual_dot"
+  },
+  "visual_agent": {
+    "name": "Visual Agent",
+    "description": "Describes the speaker's facial expression from an image captured at the moment of speaking, without interpreting the text content.",
+    "template": "You will be given: (1) A spoken sentence, and (2) An image captured at the moment it was spoken.\nYour task: Analyse the speaker's facial expression in the image and provide a brief, precise description of their emotional or expressive state based solely on their facial cues, without interpreting the sentence content.",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "trait_agent": {
+    "name": "Personal Trait Agent",
+    "description": "Elicits Big Five personality trait scores for each interlocutor using zero-shot LLM prompting based on their conversation history.",
+    "template": "You are an expert psychologist specializing in personality analysis. Based on the Big Five Personality Traits model, you will evaluate the personality of two individuals — the speaker and the listener — based on their conversation in a given situation.\n\nEach response reflects different dimensions of personality traits. For each of the Big Five traits, consider the following facets:\n  Conscientiousness: order, dutifulness, achievement striving, self-discipline, deliberation.\n  Agreeableness: trust, straightforwardness, altruism, compliance, modesty, tendermindedness.\n  Neuroticism: anxiety, angry hostility, depression, self-consciousness, impulsiveness, vulnerability.\n  Openness: fantasy, aesthetics, values.\n  Extraversion: warmth, gregariousness, assertiveness, excitement-seeking.\n\nInstructions: Read the given situation and conversation carefully.\nEvaluate both the speaker and the listener based on their dialogue.\nFor each person, assign a score between 1 (Very Low) and 5 (Very High) for each of the Big Five traits. Scores may be rounded to the nearest tenth (e.g., 3.5).\n\n1: Very Low   - The response shows little to no alignment with the trait's facets.\n2: Low        - The response shows weak alignment with the trait's facets.\n3: Moderate   - The response shows some alignment but not strongly.\n4: High       - The response strongly aligns with the trait's facets.\n5: Very High  - The response shows exceptional alignment with the trait's facets.",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "subjectivity_assessment": {
+    "name": "Subjectivity Assessment Agent",
+    "description": "Step 1 of the Cognitive Distortion pipeline. Separates objective facts from subjective thoughts in each speaker's utterances.",
+    "template": "What is the situation? Find out the facts that are objective; What is the speaker thinking or imagining? Find out the thoughts or opinions that are subjective.",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "contrastive_reasoning": {
+    "name": "Contrastive Reasoning Agent",
+    "description": "Step 2 of the Cognitive Distortion pipeline. Generates both supporting and contradicting reasoning paths for each subjective thought.",
+    "template": "What makes the speaker think the thought is true or not true? Find out the reasoning processes that support and do not support these thoughts.",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "schema_analysis": {
+    "name": "Schema Analysis Agent",
+    "description": "Step 3 of the Cognitive Distortion pipeline. Uncovers the underlying cognitive schemas that drive the speaker's reasoning patterns.",
+    "template": "Why does the speaker come up with such reasoning process supporting the thought? What's the underlying cognition mode of it?",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "distortion_detection": {
+    "name": "Distortion Detection Agent",
+    "description": "Step 4 of the Cognitive Distortion pipeline. Identifies the type of cognitive distortion per utterance using information from the three preceding agents. Uses 10 CBT distortion categories.",
+    "template": "Given a conversation, and the diagnosis of thoughts of the speakers in the conversation, your task is to:\n1) Finish a few diagnostic thought questions to analyse the thought patterns of the participants.\nThen, based on the diagnosis of thought analysis, 2) identify if there is cognitive distortion in the conversation;\n3) Recognise the specific types of the cognitive distortion.\n\nDistortion categories: Personalization, Mind Reading, Overgeneralization, All-or-Nothing Thinking, Emotional Reasoning, Labeling, Magnification, Mental Filter, Should Statements, Fortune-Telling.",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "speech_agent": {
+    "name": "Speech Agent",
+    "description": "Generates a natural language description of four acoustic features from an audio segment: fundamental frequency (F0), loudness/energy, speaking rate & pauses, and voice quality.",
+    "template": "You are an expert in acoustic signal analysis. I will provide you with an audio input.\nYour task is to extract and return the following speech-related acoustic features from the audio:\n\n1. Fundamental Frequency (F0): Describe the pitch characteristics of the voice across the entire audio. Note whether the pitch sounds high or low, how stable or fluctuating it is, any significant rises or falls in pitch contour, and how these patterns may reflect emotional tension, calmness, enthusiasm, or other affective cues.\n\n2. Loudness / Energy: Describe the perceived loudness and vocal energy. Indicate whether the voice sounds strong, soft, steady, or variable, and comment on shifts in intensity that may signal emotional states such as excitement, anger, fatigue, or resignation.\n\n3. Speaking Rate and Pauses: Describe the overall pace of speech and the use of pauses. Note whether the delivery feels fast, slow, or controlled; whether pauses seem frequent, hesitant, or purposeful; and explain how these pacing features might relate to emotions such as anxiety, confidence, sadness, or thoughtfulness.\n\n4. Voice Quality Features: Describe the overall voice quality without using technical measurements. Comment on whether the voice sounds breathy, strained, hoarse, rough, tight, smooth, or clear. Highlight fluctuations or irregularities and interpret how these qualities might reflect emotional states such as stress, frustration, calmness, or vulnerability.",
+    "variables": [],
+    "method": "CMTD"
+  },
+  "fusion_agent": {
+    "name": "Fusion Agent",
+    "description": "The final CMTD agent. Synthesizes outputs from the trait, distortion, visual, and speech agents together with the raw conversation text to predict the primary emotion of each utterance.",
+    "template": "Below is a conversation between multiple participants, along with corresponding analysis: {conversation}\n\nFacial expression of each speaker: {facial_expression}\n\nThe diagnosis of thought: {diagnosis_of_thought}\n\nThe cognitive distortion of each speaker: {distortion}\n\nThe personality traits: {traits}\n\nThe analysis of speech for each speaker is as follows: {audio}\n\nBased on the above analysis, your task is to identify the primary emotion of each utterance.",
+    "variables": [
+      "conversation",
+      "facial_expression",
+      "diagnosis_of_thought",
+      "distortion",
+      "traits",
+      "audio"
+    ],
+    "method": "CMTD"
+  }
+}
